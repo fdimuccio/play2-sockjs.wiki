@@ -75,8 +75,8 @@ SockJS has two mechanisms that can be useful to achieve that:
 
 * JESSIONID cookie: it's possible to enable cookie writing for load balancers that
   support sticky sessions. In order to enable this feature please supply
-  SockJSSettings.CookieCalculator.jessionid when configuring SockJSServer, it's disabled
-  by default. It's also possible to implement custom CookieCalculator.
+  CookieFunctions.jessionid when configuring SockJS, it's disabled
+  by default. It's also possible to implement custom functions if needed.
 ```
 
 ## Samples
