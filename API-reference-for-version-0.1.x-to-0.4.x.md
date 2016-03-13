@@ -87,10 +87,10 @@ and in route.conf define the path to the controller:
 
 ```
 
-and finally connect with the javascript client:
+Finally connect with the javascript client:
 
 ```javascript
-<script src="//cdn.jsdelivr.net/sockjs/0.3.4/sockjs.min.js"></script>
+<script src="//cdn.jsdelivr.net/sockjs/1.0.3/sockjs.min.js"></script>
 
 <script>
    var sock = new SockJS('http://localhost:9000/foo');
@@ -105,7 +105,10 @@ and finally connect with the javascript client:
    };
 </script>
 ```
-###### Configure underlying SockJS server
+
+You can read more [here](https://github.com/sockjs/sockjs-client#getting-started)
+
+##### Configure underlying SockJS server
 
 It's possible to change SockJS server side settings such as connection heartbeat or
 session timeout.
@@ -158,7 +161,7 @@ import play.sockjs.api._
 object SockJSController extends Controller with SockJSRouter {
 
   // override this method to specify a different SockJSServer instance with custom settings
-  override val server = SockJSServer(SockJSSettings(websocket = false, heartbeat = 55 seconds)
+  override val server = SockJSServer(SockJSSettings(websocket = false, heartbeat = 55 seconds))
 
   // here goes the request handler
   def sockjs = SockJS.using[String] { request =>
