@@ -1,3 +1,5 @@
+Since SockJS uses different uri to support different transports it can not be instantiated as a classic Play action handler, instead it must be used inside a SockJSRouter. Each SockJSRouter can contain only one SockJS handler, however the application can contain as many SockJSRouter as you need.
+
 Choose one of:
 * [Scala API](#scala-api)
 * [Java API](#java-api)
