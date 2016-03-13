@@ -81,7 +81,7 @@ SockJS has two mechanisms that can be useful to achieve that:
 
 ## Samples
 
-In the samples/ folder there are two sample applications:
+In the samples/ folder there are three sample applications:
 
 * **sockjs-protocol-test**: server for SockJS 0.3.3 protocol specifications tests
 * **sockjs-chat**: a port of the Play sample websocket-chat to SockJS
