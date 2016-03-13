@@ -19,7 +19,7 @@ val handler = { (request: RequestHeader) =>
 }
 ```
 
-It provides api both for Scala and for Java, all transports offered by SockJS have been implemented according to the [0.3.3 protocol specifications](http://sockjs.github.io/sockjs-protocol/sockjs-protocol-0.3.3.html).
+It provides both Scala and Java API. All transports offered by SockJS have been implemented according to the [0.3.3 protocol specifications](http://sockjs.github.io/sockjs-protocol/sockjs-protocol-0.3.3.html).
 
 ***
 
