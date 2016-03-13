@@ -5,10 +5,10 @@ Choose one of:
 ## Scala API
 
 A SockJS endpoint could be implemented in two way:
-* by using SockJSRouter builder facility
-* by extending SockJSRouter trait
+* [by using SockJSRouter builder](#sockjsrouter-builder-facility)
+* [by extending SockJSRouter trait](#extending-sockjsrouter-trait)
 
-First, using SockJSRouter builder facility:
+##### SockJSRouter builder facility:
 
 ```scala
 package controllers
@@ -49,7 +49,7 @@ and in route.conf define the route:
 
 ```
 
-Second (more verbose), extending SockJSRouter trait:
+##### Extending SockJSRouter trait:
 
 ```scala
 package controllers
