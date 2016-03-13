@@ -53,11 +53,7 @@ or if using snapshot version:
 resolvers += Resolver.sonatypeRepo("snapshots")
 ```
 
-## Usage
-
-Since SockJS uses different uri to support different transports it can not be instantiated as a classic Play action handler, instead it must be used inside a SockJSRouter. Each SockJSRouter can contain only one SockJS handler, however the application can contain as many SockJSRouter as you need.
-
-### API reference
+## API reference
 
 * Play 2.1.x : [0.1.6](https://github.com/fdimuccio/play2-sockjs/wiki/API-reference-for-0.1.x-to-0.4.x)
 * Play 2.2.x : [0.2.6](https://github.com/fdimuccio/play2-sockjs/wiki/API-reference-for-0.1.x-to-0.4.x)
