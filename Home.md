@@ -59,8 +59,8 @@ Since SockJS uses different uri to support different transports it can not be in
 
 ### API reference
 
-* Play 2.1.x : 0.1.6
-* Play 2.2.x : 0.2.6
-* Play 2.3.x : 0.3.6
-* Play 2.4.x : 0.4.6
+* Play 2.1.x : [0.1.6](https://github.com/fdimuccio/play2-sockjs/wiki/API-reference-for-version-0.1.x-to-0.4.x)
+* Play 2.2.x : [0.2.6](https://github.com/fdimuccio/play2-sockjs/wiki/API-reference-for-version-0.1.x-to-0.4.x)
+* Play 2.3.x : [0.3.6](https://github.com/fdimuccio/play2-sockjs/wiki/API-reference-for-version-0.1.x-to-0.4.x)
+* Play 2.4.x : [0.4.6](https://github.com/fdimuccio/play2-sockjs/wiki/API-reference-for-version-0.1.x-to-0.4.x)
 * Play 2.5.x : 0.5.0-SNAPSHOT
