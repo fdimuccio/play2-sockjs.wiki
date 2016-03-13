@@ -23,7 +23,7 @@ It provides api both for Scala and for Java, all transports offered by SockJS ha
 
 ***
 
-Jump to: [API reference](#api-reference)
+Jump to: [Installing](#installing) - [API reference](#api-reference)
 
 ### What is SockJS?
 
@@ -33,7 +33,7 @@ Under the hood SockJS tries to use native WebSockets first. If that fails it can
 
 SockJS is intended to work for all modern browsers and in environments which don't support WebSocket protocol, for example behind restrictive corporate proxies.
 
-## Installation
+## Installing
 
 Add play2-sockjs dependency to your build.sbt or project/Build.scala:
 
