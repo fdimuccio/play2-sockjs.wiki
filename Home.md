@@ -44,7 +44,7 @@ libraryDependencies += "com.github.fdimuccio" %% "play2-sockjs" % "0.5.0"
 You may also need to add the Sonatype Repository as a resolver:
 
 ```scala
-resolvers += Resolver.sonatypeRepo("releases
+resolvers += Resolver.sonatypeRepo("releases")
 ```
 
 or if using snapshot version:
