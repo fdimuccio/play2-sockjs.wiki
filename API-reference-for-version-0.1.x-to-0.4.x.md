@@ -2,9 +2,11 @@ Choose one of:
 * [Scala API](#scala-api)
 * [Java API](#java-api)
 
-#### Scala API
+## Scala API
 
-A SockJS endpoint could be implemented in two way.
+A SockJS endpoint could be implemented in two way:
+* by using SockJSRouter builder facility
+* by extending SockJSRouter trait
 
 First, using SockJSRouter builder facility:
 
@@ -168,7 +170,7 @@ object SockJSController extends Controller with SockJSRouter {
 
 Note: each SockJSRouter will have is own SockJSServer
 
-#### Java API
+## Java API
 
 Here is a short example of how to implement a SockJS endpoint in Java (for Java8 see below):
 
