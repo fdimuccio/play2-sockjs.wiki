@@ -1,0 +1,66 @@
+**play2-sockjs** is a SockJS server implementation for [Play Framework](https://www.playframework.com/) that aims to provide an api as similar as possible to the WebSocket one provided by Play:
+
+```scala
+// Play WebSocket api:
+def websocket = WebSocket.using[String](handler)
+
+// play2-sockjs api:
+def sockjs = SockJS.using[String](handler)
+
+// same request handler
+val handler = { (request: RequestHeader) =>
+  // Log events to the console
+  val in = Iteratee.foreach[String](println).map { _ =>
+    println("Disconnected")
+  }
+  // Send a single 'Hello!' message and close
+  val out = Enumerator("Hello!") >>> Enumerator.eof
+  (in, out)
+}
+```
+
+It provides api both for Scala and for Java, all transports offered by SockJS have been implemented according to the [0.3.3 protocol specifications](http://sockjs.github.io/sockjs-protocol/sockjs-protocol-0.3.3.html).
+
+***
+
+Jump to: [API reference](#api-reference)
+
+### What is SockJS?
+
+[SockJS](https://github.com/sockjs/sockjs-client) is a browser JavaScript library that provides a WebSocket-like object. SockJS gives you a coherent, cross-browser, Javascript API which creates a low latency, full duplex, cross-domain communication channel between the browser and the web server.
+
+Under the hood SockJS tries to use native WebSockets first. If that fails it can use a variety of browser-specific transport protocols and presents them through WebSocket-like abstractions.
+
+SockJS is intended to work for all modern browsers and in environments which don't support WebSocket protocol, for example behind restrictive corporate proxies.
+
+## Installation
+
+Add play2-sockjs dependency to your build.sbt or project/Build.scala:
+
+```scala
+libraryDependencies += "com.github.fdimuccio" %% "play2-sockjs" % "0.5.0"
+```
+
+You may also need to add the Sonatype Repository as a resolver:
+
+```scala
+resolvers += Resolver.sonatypeRepo("releases
+```
+
+or if using snapshot version:
+
+```scala
+resolvers += Resolver.sonatypeRepo("snapshots")
+```
+
+## Usage
+
+Since SockJS uses different uri to support different transports it can not be instantiated as a classic Play action handler, instead it must be used inside a SockJSRouter. Each SockJSRouter can contain only one SockJS handler, however the application can contain as many SockJSRouter as you need.
+
+### API reference
+
+* Play 2.1.x : 0.1.6
+* Play 2.2.x : 0.2.6
+* Play 2.3.x : 0.3.6
+* Play 2.4.x : 0.4.6
+* Play 2.5.x : 0.5.0-SNAPSHOT
