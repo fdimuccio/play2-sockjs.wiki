@@ -72,21 +72,21 @@ all requests for a single session must reach the same server.
 
 SockJS has two mechanisms that can be useful to achieve that:
 
-    * Urls are prefixed with server and session id numbers, like:
-      /resource/<server_number>/<session_id>/transport. This is useful for load
-      balancers that support prefix-based affinity (HAProxy does).
+* Urls are prefixed with server and session id numbers, like:
+  /resource/<server_number>/<session_id>/transport. This is useful for load
+  balancers that support prefix-based affinity (HAProxy does).
 
-    * JESSIONID cookie: it's possible to enable cookie writing for load balancers that
-      support sticky sessions. In order to enable this feature please supply
-      SockJSSettings.CookieCalculator.jessionid when configuring SockJSServer, it's disabled
-      by default. It's also possible to implement custom CookieCalculator.
+* JESSIONID cookie: it's possible to enable cookie writing for load balancers that
+  support sticky sessions. In order to enable this feature please supply
+  SockJSSettings.CookieCalculator.jessionid when configuring SockJSServer, it's disabled
+  by default. It's also possible to implement custom CookieCalculator.
 
 ## Samples
 
 In the samples/ folder there are two sample applications:
 
-    * sockjs-protocol-test: server for SockJS 0.3.3 protocol specifications tests
-    * sockjs-chat: a port of the Play sample websocket-chat to SockJS
-    * sockjs-chat-actor-di: same demo app of sockjs-chat but implemented with the 
-                            actor api available from 0.3.0 and dependency injection 
-                            using [macwire](https://github.com/adamw/macwire)
+* sockjs-protocol-test: server for SockJS 0.3.3 protocol specifications tests
+* sockjs-chat: a port of the Play sample websocket-chat to SockJS
+* sockjs-chat-actor-di: same demo app of sockjs-chat but implemented with the 
+                        actor api available from 0.3.0 and dependency injection 
+                        using [macwire](https://github.com/adamw/macwire)
