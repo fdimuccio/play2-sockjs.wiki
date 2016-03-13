@@ -106,7 +106,7 @@ Finally connect with the javascript client:
 </script>
 ```
 
-You can read more [here](https://github.com/sockjs/sockjs-client#getting-started)
+For client usage and configuration you can read more [here](https://github.com/sockjs/sockjs-client#getting-started)
 
 ##### Configure underlying SockJS server
 
