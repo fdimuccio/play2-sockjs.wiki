@@ -204,7 +204,9 @@ Note: while with WebSocket is possible to transfer binary data, with SockJS clie
 
 ## Java API
 
-Here is a short example of how to implement a SockJS endpoint in Java:
+Here are short examples of how to implement a SockJS endpoint in Java.
+
+#### Handling with callbacks
 
 ```java
 package controllers;
@@ -223,7 +225,7 @@ public class SockJSRouterController extends SockJSRouter {
 
     // SockJS endpoint handler
     @Override
-    public SockJS hello() { 
+    public SockJS sockjs() { 
         SockJS.whenReady((in, out) -> {
     	    // Log each event received on the socket to the console
             in.onMessage(System.out::println);
@@ -238,7 +240,63 @@ public class SockJSRouterController extends SockJSRouter {
 }
 ```
 
-in route.conf define the route:
+#### Handling with actors
+
+```java
+package controllers;
+
+import play.sockjs.*;
+
+public class SockJSRouterController extends SockJSRouter {
+
+    // In case default settings are not enough
+    @Override
+    public SockJSSettings settings() {
+        return  new SockJSSettings()
+            .withWebsocket(false)
+            .withStreamingQuota(4096);
+    }
+
+    // SockJS endpoint handler
+    @Override
+    public SockJS sockjs() { 
+        SockJS.withActor(MySockJSActor::props);
+    }
+}
+```
+
+```java
+import akka.actor.*;
+
+// Any messages received from the client will be sent to this Actor,
+// and any messages sent to the actor `out` supplied by SockJS will be
+// sent back to the client.
+public class MySockJSActor extends UntypedActor {
+
+    public static Props props(ActorRef out) {
+        return Props.create(MySockJSActor.class, out);
+    }
+
+    private final ActorRef out;
+
+    public MySockJSActor(ActorRef out) {
+        this.out = out;
+    }
+
+    public void onReceive(Object message) throws Exception {
+        if (message instanceof String) {
+            out.tell("I received your message: " + message, self());
+        }
+    }
+
+    public void postStop() throws Exception {
+        // When the connection has closed, SockJS will stop the actor. 
+        // This method can be overridden to clean up any resources.
+    }
+}
+```
+
+#### Configuring route.conf
 
 ```scala
 
