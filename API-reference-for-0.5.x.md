@@ -6,7 +6,7 @@ Choose one of:
 
 ## Scala API
 
-Note: to improve dependency injection support, since 0.5.x, the only way to define a SockJS endpoint is by extending `play.api.SockJSRouter` trait. 
+Note: to improve dependency injection support, since 0.5.x, the only way to define a SockJS endpoint is by extending `play.sockjs.api.SockJSRouter` trait. 
 
 These API mirrors (as much as possible) the one provided by [Play 2.5](https://www.playframework.com/documentation/2.5.x/ScalaWebSockets#Handling-WebSockets-with-Akka-Streams-and-actors). 
 
