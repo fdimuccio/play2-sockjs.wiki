@@ -8,7 +8,7 @@ Choose one of:
 
 Note: to improve dependency injection support, since 0.5.x, the only way to define a SockJS endpoint is by extending `play.sockjs.api.SockJSRouter` trait. 
 
-These API mirrors (as much as possible) the one provided by [Play 2.5](https://www.playframework.com/documentation/2.5.x/ScalaWebSockets). 
+The handler API mirrors (as much as possible) the one provided by [Play 2.5](https://www.playframework.com/documentation/2.5.x/ScalaWebSockets). 
 
 #### Handling with Akka Streams
 
@@ -206,7 +206,7 @@ Note: while with WebSocket is possible to transfer binary data, with SockJS clie
 
 Here are short examples of how to implement a SockJS endpoint in Java.
 
-These API mirrors (as much as possible) the one provided by [Play 2.5](https://www.playframework.com/documentation/2.5.x/JavaWebSockets).
+As for Scala, the handler API mirrors (as much as possible) the one provided by [Play 2.5](https://www.playframework.com/documentation/2.5.x/JavaWebSockets).
 
 #### Handling with callbacks
 
